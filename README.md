@@ -33,10 +33,10 @@ The script evaluates five illustrative scenarios. To isolate source reliability,
 
 | Semantic | Keyword | Source | Active output label |
 | ---: | ---: | ---: | --- |
-| 0 | 0 | 0 | VeryLow |
+| 0 | 0 | 0 | Very Low |
 | 0.5 | 0.5 | 0.5 | Medium |
-| 1 | 1 | 0 | Medium |
-| 1 | 1 | 1 | VeryHigh |
+| 1 | 1 | 0 | High |
+| 1 | 1 | 1 | Very High |
 
 These labels follow directly from the rule table. The crisp output is the centroid of the resulting membership function.
 
