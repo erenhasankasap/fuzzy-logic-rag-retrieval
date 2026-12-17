@@ -1,0 +1,75 @@
+[System]
+Name='RAG_Mamdani_Draft'
+Type='mamdani'
+Version=2.0
+NumInputs=3
+NumOutputs=1
+NumRules=27
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='SemanticSimilarity'
+Range=[0 1]
+NumMFs=3
+MF1='Low':'trapmf',[0 0 0.2 0.5]
+MF2='Medium':'trimf',[0.2 0.5 0.8]
+MF3='High':'trapmf',[0.5 0.8 1 1]
+
+[Input2]
+Name='KeywordSimilarity'
+Range=[0 1]
+NumMFs=3
+MF1='Low':'trapmf',[0 0 0.2 0.5]
+MF2='Medium':'trimf',[0.2 0.5 0.8]
+MF3='High':'trapmf',[0.5 0.8 1 1]
+
+[Input3]
+Name='SourceReliability'
+Range=[0 1]
+NumMFs=3
+MF1='Low':'trapmf',[0 0 0.2 0.5]
+MF2='Medium':'trimf',[0.2 0.5 0.8]
+MF3='High':'trapmf',[0.5 0.8 1 1]
+
+[Output1]
+Name='RelevanceScore'
+Range=[0 100]
+NumMFs=5
+MF1='VeryLow':'trapmf',[0 0 10 25]
+MF2='Low':'trimf',[0 25 50]
+MF3='Medium':'trimf',[25 50 75]
+MF4='High':'trimf',[50 75 100]
+MF5='VeryHigh':'trapmf',[75 90 100 100]
+
+[Rules]
+1 1 1, 1 (1) : 1
+1 1 2, 1 (1) : 1
+1 1 3, 1 (1) : 1
+1 2 1, 1 (1) : 1
+1 2 2, 2 (1) : 1
+1 2 3, 2 (1) : 1
+1 3 1, 2 (1) : 1
+1 3 2, 2 (1) : 1
+1 3 3, 3 (1) : 1
+2 1 1, 1 (1) : 1
+2 1 2, 2 (1) : 1
+2 1 3, 3 (1) : 1
+2 2 1, 2 (1) : 1
+2 2 2, 3 (1) : 1
+2 2 3, 4 (1) : 1
+2 3 1, 3 (1) : 1
+2 3 2, 4 (1) : 1
+2 3 3, 4 (1) : 1
+3 1 1, 2 (1) : 1
+3 1 2, 3 (1) : 1
+3 1 3, 4 (1) : 1
+3 2 1, 3 (1) : 1
+3 2 2, 4 (1) : 1
+3 2 3, 5 (1) : 1
+3 3 1, 4 (1) : 1
+3 3 2, 5 (1) : 1
+3 3 3, 5 (1) : 1
